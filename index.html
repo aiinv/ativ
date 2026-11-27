@@ -21,11 +21,42 @@
 </head>
 <body>
     <iframe 
-        src="https://i.ativ.fun:8443" 
+        id="targetIframe"
+        src="https://i.ativ.fun:443" 
         frameborder="0" 
-        scrolling="yes"
-        onload="document.title='ativ'"
-        onerror="document.body.innerHTML='<h2 style=\"text-align:center;margin-top:50px\">连接失败，请检查网络</h2>'">
+        scrolling="yes">
     </iframe>
+
+    <script>
+        const iframe = document.getElementById('targetIframe');
+        let loadTimer = null;
+
+        // 加载完成回调
+        iframe.addEventListener('load', () => {
+            // 加载成功后清空超时定时器
+            clearTimeout(loadTimer);
+            // 同源场景下额外校验页面内容是否真的加载完成
+            try {
+                if(iframe.contentDocument?.readyState === 'complete') {
+                    document.title = 'ativ';
+                } else {
+                    // 跨域场景下无法读取页面DOM，超时即判定为异常
+                    showErrorTip();
+                }
+            } catch (e) {
+                // 跨域权限拦截属于正常业务场景，不抛出错误
+            }
+        });
+
+        // 8秒超时兜底判定加载失败
+        loadTimer = setTimeout(() => {
+            showErrorTip();
+        }, 8000);
+
+        // 渲染错误提示
+        function showErrorTip() {
+            document.body.innerHTML = '<h2 style="text-align:center;margin-top:50px">连接失败，请检查网络</h2>';
+        }
+    </script>
 </body>
 </html>
