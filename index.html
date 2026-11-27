@@ -48,10 +48,10 @@
             }
         });
 
-        // 3秒超时兜底判定加载失败
+        // 1秒超时兜底判定加载失败
         loadTimer = setTimeout(() => {
             showErrorTip();
-        }, 3000);
+        }, 1000);
 
         // 渲染错误提示
         function showErrorTip() {
